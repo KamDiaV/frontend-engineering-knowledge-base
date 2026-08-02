@@ -107,3 +107,43 @@
   font-size: 18px;
   text-align: center;
 }
+
+.search-results {
+  margin-top: 48px;
+}
+
+.search-results__heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 28px;
+}
+
+.search-results__title {
+  font-size: 28px;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.search-results__count {
+  color: vars.$color-muted;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.search-results__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.search-results__empty {
+  padding: 40px;
+  border: 1px solid vars.$color-border;
+  border-radius: vars.$border-radius-medium;
+  background-color: vars.$color-background;
+  color: vars.$color-muted;
+  font-size: 18px;
+  text-align: center;
+}

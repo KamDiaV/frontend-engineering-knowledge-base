@@ -15,14 +15,13 @@ function HomePage() {
   const [searchQuery, setSearchQuery] = useState("");
 
   const articles = articlesByLanguage[language];
+  const normalizedQuery = searchQuery
+    .trim()
+    .toLocaleLowerCase(language);
 
   const filteredArticles = useMemo(() => {
-    const normalizedQuery = searchQuery
-      .trim()
-      .toLocaleLowerCase(language);
-
     if (!normalizedQuery) {
-      return articles;
+      return [];
     }
 
     return articles.filter((article) => {
@@ -38,7 +37,7 @@ function HomePage() {
 
       return searchableContent.includes(normalizedQuery);
     });
-  }, [articles, language, searchQuery]);
+  }, [articles, language, normalizedQuery]);
 
   return (
     <>
@@ -102,6 +101,35 @@ function HomePage() {
               resultsCount={filteredArticles.length}
             />
           </div>
+
+          {normalizedQuery && (
+            <div className="search-results">
+              <div className="search-results__heading">
+                <h3 className="search-results__title">
+                  {t.search.resultsTitle}
+                </h3>
+
+                <p className="search-results__count">
+                  {t.search.resultsFound}: {filteredArticles.length}
+                </p>
+              </div>
+
+              {filteredArticles.length > 0 ? (
+                <div className="search-results__grid">
+                  {filteredArticles.map((article) => (
+                    <ArticleCard
+                      key={article.slug}
+                      {...article}
+                    />
+                  ))}
+                </div>
+              ) : (
+                <p className="search-results__empty">
+                  {t.articles.empty}
+                </p>
+              )}
+            </div>
+          )}
         </div>
       </section>
 
@@ -167,20 +195,14 @@ function HomePage() {
             </a>
           </div>
 
-          {filteredArticles.length > 0 ? (
-            <div className="articles__grid">
-              {filteredArticles.map((article) => (
-                <ArticleCard
-                  key={article.slug}
-                  {...article}
-                />
-              ))}
-            </div>
-          ) : (
-            <p className="articles__empty">
-              {t.articles.empty}
-            </p>
-          )}
+          <div className="articles__grid">
+            {articles.map((article) => (
+              <ArticleCard
+                key={article.slug}
+                {...article}
+              />
+            ))}
+          </div>
         </div>
       </section>
 

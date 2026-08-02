@@ -25,6 +25,7 @@ export const ru = {
     inputLabel: "Поиск по базе знаний",
     placeholder: "Поиск по HTML, CSS, JavaScript...",
     button: "Найти",
+    resultsTitle: "Результаты поиска",
     resultsFound: "Найдено статей",
   },
 

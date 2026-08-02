@@ -25,6 +25,7 @@ export const en = {
     inputLabel: "Search the knowledge base",
     placeholder: "Search HTML, CSS, JavaScript...",
     button: "Search",
+    resultsTitle: "Search results",
     resultsFound: "Articles found",
   },
 
