@@ -1,0 +1,17 @@
+@use "../abstracts/variables" as vars;
+
+body {
+  min-width: 320px;
+  background-color: vars.$color-background;
+  color: vars.$color-text;
+  font-family: vars.$font-family-primary;
+  line-height: 1.5;
+}
+
+.container {
+  width: min(
+    100% - (vars.$container-padding * 2),
+    vars.$container-width
+  );
+  margin-inline: auto;
+}
