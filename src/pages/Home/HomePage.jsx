@@ -3,38 +3,43 @@ import Button from "../../components/Button/Button.jsx";
 import CategoryCard from "../../components/CategoryCard/CategoryCard.jsx";
 import Search from "../../components/Search/Search.jsx";
 
-import { articles } from "../../data/articles.js";
+import { useLanguage } from "../../context/LanguageContext.jsx";
+
+import { articlesByLanguage } from "../../data/articles.js";
 import { categories } from "../../data/categories.js";
 
 function HomePage() {
+  const { t, language } = useLanguage();
+
+  const articles = articlesByLanguage[language];
+
   return (
     <>
       <section className="hero">
         <div className="container">
           <div className="hero__inner">
             <p className="hero__eyebrow">
-              Frontend Engineering
+              {t.hero.eyebrow}
             </p>
 
             <h1 className="hero__title">
-              Learn frontend development through structured knowledge
+              {t.hero.title}
             </h1>
 
             <p className="hero__description">
-              A growing collection of notes, concepts, examples and best
-              practices for modern frontend engineering.
+              {t.hero.description}
             </p>
 
             <div className="hero__actions">
               <Button href="#categories">
-                Explore topics
+                {t.hero.primaryAction}
               </Button>
 
               <a
                 className="hero__secondary-link"
                 href="#articles"
               >
-                View latest articles
+                {t.hero.secondaryAction}
               </a>
             </div>
           </div>
@@ -48,18 +53,19 @@ function HomePage() {
         <div className="container">
           <div className="knowledge-search__inner">
             <div className="knowledge-search__content">
-              <p className="section-label">Search</p>
+              <p className="section-label">
+                {t.search.label}
+              </p>
 
               <h2
                 className="knowledge-search__title"
                 id="knowledge-search-title"
               >
-                Find the concept you need
+                {t.search.title}
               </h2>
 
               <p className="knowledge-search__description">
-                Search through notes, explanations and practical
-                frontend examples.
+                {t.search.description}
               </p>
             </div>
 
@@ -76,19 +82,20 @@ function HomePage() {
         <div className="container">
           <div className="section-heading">
             <div>
-              <p className="section-label">Topics</p>
+              <p className="section-label">
+                {t.categories.label}
+              </p>
 
               <h2
                 className="section-heading__title"
                 id="categories-title"
               >
-                Explore by category
+                {t.categories.title}
               </h2>
             </div>
 
             <p className="section-heading__description">
-              Build your knowledge step by step, from web fundamentals
-              to frontend architecture.
+              {t.categories.description}
             </p>
           </div>
 
@@ -96,6 +103,7 @@ function HomePage() {
             {categories.map((category) => (
               <CategoryCard
                 key={category.title}
+                topicsLabel={t.articles.topics}
                 {...category}
               />
             ))}
@@ -112,19 +120,19 @@ function HomePage() {
           <div className="section-heading">
             <div>
               <p className="section-label">
-                Recently added
+                {t.articles.label}
               </p>
 
               <h2
                 className="section-heading__title"
                 id="articles-title"
               >
-                Latest articles
+                {t.articles.title}
               </h2>
             </div>
 
             <a className="section-heading__link" href="#">
-              View all articles
+              {t.articles.viewAll}
             </a>
           </div>
 
@@ -148,24 +156,22 @@ function HomePage() {
           <div className="about__inner">
             <div className="about__content">
               <p className="section-label">
-                About the project
+                {t.about.label}
               </p>
 
               <h2
                 className="about__title"
                 id="about-title"
               >
-                A practical knowledge base for frontend engineers
+                {t.about.title}
               </h2>
 
               <p className="about__description">
-                This project collects frontend concepts, explanations
-                and examples in one structured place. It is designed
-                for learning, revision and interview preparation.
+                {t.about.description}
               </p>
 
               <Button href="#categories">
-                Start exploring
+                {t.about.action}
               </Button>
             </div>
 
@@ -174,8 +180,9 @@ function HomePage() {
                 <strong className="about__item-value">
                   9+
                 </strong>
+
                 <span className="about__item-label">
-                  Frontend categories
+                  {t.about.categoriesCount}
                 </span>
               </li>
 
@@ -183,8 +190,9 @@ function HomePage() {
                 <strong className="about__item-value">
                   100+
                 </strong>
+
                 <span className="about__item-label">
-                  Planned articles
+                  {t.about.articlesCount}
                 </span>
               </li>
 
@@ -192,8 +200,9 @@ function HomePage() {
                 <strong className="about__item-value">
                   1
                 </strong>
+
                 <span className="about__item-label">
-                  Structured knowledge base
+                  {t.about.knowledgeBaseCount}
                 </span>
               </li>
             </ul>

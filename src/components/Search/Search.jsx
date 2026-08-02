@@ -1,4 +1,8 @@
+import { useLanguage } from "../../context/LanguageContext.jsx";
+
 function Search() {
+  const { t } = useLanguage();
+
   const handleSubmit = (event) => {
     event.preventDefault();
   };
@@ -9,7 +13,7 @@ function Search() {
         className="visually-hidden"
         htmlFor="knowledge-search-input"
       >
-        Search the knowledge base
+        {t.search.inputLabel}
       </label>
 
       <input
@@ -17,11 +21,11 @@ function Search() {
         id="knowledge-search-input"
         name="search"
         type="search"
-        placeholder="Search HTML, CSS, JavaScript..."
+        placeholder={t.search.placeholder}
       />
 
       <button className="search__button" type="submit">
-        Search
+        {t.search.button}
       </button>
     </form>
   );

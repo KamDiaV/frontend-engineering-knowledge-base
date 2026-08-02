@@ -1,14 +1,25 @@
 const flexboxVsGrid = {
   slug: "flexbox-vs-grid",
 
-  category: "CSS",
+  category: {
+    ru: "CSS",
+    en: "CSS",
+  },
 
-  title: "Flexbox vs CSS Grid",
+  title: {
+    ru: "Flexbox и CSS Grid",
+    en: "Flexbox vs CSS Grid",
+  },
 
-  description:
-    "Understand when to use Flexbox, when to use Grid and how they work together.",
+  description: {
+    ru: "Когда использовать Flexbox, когда Grid и как они дополняют друг друга.",
+    en: "Understand when to use Flexbox, when to use Grid and how they work together.",
+  },
 
-  readingTime: "8 min read",
+  readingTime: {
+    ru: "8 минут",
+    en: "8 minutes",
+  },
 };
 
 export default flexboxVsGrid;

@@ -1,5 +1,6 @@
 export const en = {
   header: {
+    navigationLabel: "Main navigation",
     home: "Home",
     categories: "Categories",
     articles: "Articles",
@@ -21,8 +22,46 @@ export const en = {
     title: "Find the concept you need",
     description:
       "Search through notes, explanations and practical frontend examples.",
+    inputLabel: "Search the knowledge base",
     placeholder: "Search HTML, CSS, JavaScript...",
     button: "Search",
+  },
+
+  categories: {
+    label: "Topics",
+    title: "Explore by category",
+    description:
+      "Build your knowledge step by step, from web fundamentals to frontend architecture.",
+  },
+
+  articles: {
+    label: "Recently added",
+    title: "Latest articles",
+    viewAll: "View all articles",
+    topics: "topics",
+  },
+
+  about: {
+    label: "About the project",
+    title: "A practical knowledge base for frontend engineers",
+    description:
+      "This project collects frontend concepts, explanations and examples in one structured place. It is designed for learning, revision and interview preparation.",
+    action: "Start exploring",
+    categoriesCount: "Frontend categories",
+    articlesCount: "Planned articles",
+    knowledgeBaseCount: "Structured knowledge base",
+  },
+
+  footer: {
+    description:
+      "A structured knowledge base for modern frontend engineering.",
+    exploreHeading: "Explore",
+    topicsHeading: "Topics",
+    categories: "Categories",
+    articles: "Articles",
+    about: "About",
+    copyright: "© 2026 Frontend Engineering Knowledge Base",
+    githubLabel: "Open GitHub repository",
   },
 
   article: {
@@ -31,5 +70,9 @@ export const en = {
     inDevelopment: "This article is under development.",
     question: "Question",
     answer: "Answer",
+  },
+
+  languageSwitcher: {
+    label: "Language switcher",
   },
 };

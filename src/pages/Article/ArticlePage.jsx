@@ -5,10 +5,15 @@ import CodeBlock from "../../components/CodeBlock/CodeBlock.jsx";
 import InterviewQuestion from "../../components/InterviewQuestion/InterviewQuestion.jsx";
 import TableOfContents from "../../components/TableOfContents/TableOfContents.jsx";
 
-import { articles } from "../../data/articles.js";
+import { useLanguage } from "../../context/LanguageContext.jsx";
+
+import { articlesByLanguage } from "../../data/articles.js";
 
 function ArticlePage() {
   const { slug } = useParams();
+  const { language, t } = useLanguage();
+
+  const articles = articlesByLanguage[language];
 
   const article = articles.find(
     (currentArticle) => currentArticle.slug === slug,
@@ -35,11 +40,11 @@ function ArticlePage() {
           </p>
 
           <p className="article-page__meta">
-            Время чтения: {article.readingTime}
+            {t.article.readingTime}: {article.readingTime}
           </p>
         </header>
 
-        {article.sections ? (
+        {article.sections?.length ? (
           <div className="article-page__layout">
             <TableOfContents sections={article.sections} />
 
@@ -54,21 +59,21 @@ function ArticlePage() {
                     {section.title}
                   </h2>
 
-                  {section.paragraphs?.map((paragraph) => (
+                  {section.paragraphs?.map((paragraph, index) => (
                     <p
                       className="article-section__paragraph"
-                      key={paragraph}
+                      key={`${section.id}-paragraph-${index}`}
                     >
                       {paragraph}
                     </p>
                   ))}
 
-                  {section.list && (
+                  {section.list?.length > 0 && (
                     <ul className="article-section__list">
-                      {section.list.map((item) => (
+                      {section.list.map((item, index) => (
                         <li
                           className="article-section__list-item"
-                          key={item}
+                          key={`${section.id}-list-item-${index}`}
                         >
                           {item}
                         </li>
@@ -100,7 +105,7 @@ function ArticlePage() {
           </div>
         ) : (
           <p className="article-page__empty">
-            Статья находится в разработке.
+            {t.article.inDevelopment}
           </p>
         )}
       </div>

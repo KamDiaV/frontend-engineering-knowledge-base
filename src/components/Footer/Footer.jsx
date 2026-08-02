@@ -1,46 +1,62 @@
+import { Link } from "react-router-dom";
+
+import { useLanguage } from "../../context/LanguageContext.jsx";
+
 function Footer() {
+  const { t } = useLanguage();
+
   return (
     <footer className="footer">
       <div className="container">
         <div className="footer__top">
           <div className="footer__brand">
-            <a
+            <Link
               className="footer__logo"
-              href="/"
-              aria-label="Frontend Knowledge Base home"
+              to="/"
+              aria-label="Frontend Knowledge Base"
             >
               Frontend KB
-            </a>
+            </Link>
 
             <p className="footer__description">
-              A structured knowledge base for modern frontend
-              engineering.
+              {t.footer.description}
             </p>
           </div>
 
           <nav
             className="footer__nav"
-            aria-label="Footer navigation"
+            aria-label={t.header.navigationLabel}
           >
             <div className="footer__column">
               <h2 className="footer__heading">
-                Explore
+                {t.footer.exploreHeading}
               </h2>
 
               <ul className="footer__list">
                 <li>
-                  <a className="footer__link" href="#categories">
-                    Categories
+                  <a
+                    className="footer__link"
+                    href="/#categories"
+                  >
+                    {t.footer.categories}
                   </a>
                 </li>
+
                 <li>
-                  <a className="footer__link" href="#articles">
-                    Articles
+                  <a
+                    className="footer__link"
+                    href="/#articles"
+                  >
+                    {t.footer.articles}
                   </a>
                 </li>
+
                 <li>
-                  <a className="footer__link" href="#about">
-                    About
+                  <a
+                    className="footer__link"
+                    href="/#about"
+                  >
+                    {t.footer.about}
                   </a>
                 </li>
               </ul>
@@ -48,7 +64,7 @@ function Footer() {
 
             <div className="footer__column">
               <h2 className="footer__heading">
-                Topics
+                {t.footer.topicsHeading}
               </h2>
 
               <ul className="footer__list">
@@ -57,16 +73,19 @@ function Footer() {
                     HTML
                   </a>
                 </li>
+
                 <li>
                   <a className="footer__link" href="#">
                     CSS
                   </a>
                 </li>
+
                 <li>
                   <a className="footer__link" href="#">
                     JavaScript
                   </a>
                 </li>
+
                 <li>
                   <a className="footer__link" href="#">
                     React
@@ -79,13 +98,13 @@ function Footer() {
 
         <div className="footer__bottom">
           <p>
-            © 2026 Frontend Engineering Knowledge Base
+            {t.footer.copyright}
           </p>
 
           <a
             className="footer__github-link"
             href="#"
-            aria-label="Open GitHub repository"
+            aria-label={t.footer.githubLabel}
           >
             GitHub
           </a>

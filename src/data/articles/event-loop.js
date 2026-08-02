@@ -1,14 +1,25 @@
 const eventLoop = {
   slug: "event-loop",
 
-  category: "JavaScript",
+  category: {
+    ru: "JavaScript",
+    en: "JavaScript",
+  },
 
-  title: "How the Event Loop Works",
+  title: {
+    ru: "Как работает Event Loop",
+    en: "How the Event Loop Works",
+  },
 
-  description:
-    "A practical explanation of the call stack, task queue, microtasks and asynchronous execution.",
+  description: {
+    ru: "Практическое объяснение call stack, очередей задач, микрозадач и асинхронного выполнения.",
+    en: "A practical explanation of the call stack, task queue, microtasks and asynchronous execution.",
+  },
 
-  readingTime: "10 min read",
+  readingTime: {
+    ru: "10 минут",
+    en: "10 minutes",
+  },
 };
 
 export default eventLoop;

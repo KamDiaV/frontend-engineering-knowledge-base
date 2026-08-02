@@ -1,9 +1,7 @@
-import eventLoop from "./articles/event-loop";
-import flexboxVsGrid from "./articles/flexbox-vs-grid";
-import semanticHtml from "./articles/semantic-html";
+import { ruArticles } from "./ru/articles.js";
+import { enArticles } from "./en/articles.js";
 
-export const articles = [
-  semanticHtml,
-  flexboxVsGrid,
-  eventLoop,
-];
+export const articlesByLanguage = {
+  ru: ruArticles,
+  en: enArticles,
+};
