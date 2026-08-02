@@ -1,9 +1,13 @@
 import { Navigate, useParams } from "react-router-dom";
 import ReactMarkdown from "react-markdown";
+import rehypeSlug from "rehype-slug";
 import remarkGfm from "remark-gfm";
+
+import MarkdownTableOfContents from "../../components/MarkdownTableOfContents/MarkdownTableOfContents.jsx";
 
 import { useLanguage } from "../../context/LanguageContext.jsx";
 import { articlesByLanguage } from "../../data/articles.js";
+import { getMarkdownHeadings } from "../../utils/getMarkdownHeadings.js";
 
 function ArticlePage() {
   const { slug } = useParams();
@@ -18,6 +22,8 @@ function ArticlePage() {
   if (!article) {
     return <Navigate to="/" replace />;
   }
+
+  const headings = getMarkdownHeadings(article.content);
 
   return (
     <article className="article-page">
@@ -42,18 +48,16 @@ function ArticlePage() {
 
         {article.content ? (
           <div className="article-page__layout">
-            <aside className="article-page__sidebar">
-              <p className="article-page__sidebar-title">
-                {t.article.contents}
-              </p>
-
-              <p className="article-page__sidebar-text">
-                {article.title}
-              </p>
-            </aside>
+            <MarkdownTableOfContents
+              title={t.article.contents}
+              headings={headings}
+            />
 
             <div className="article-content">
-              <ReactMarkdown remarkPlugins={[remarkGfm]}>
+              <ReactMarkdown
+                remarkPlugins={[remarkGfm]}
+                rehypePlugins={[rehypeSlug]}
+              >
                 {article.content}
               </ReactMarkdown>
             </div>

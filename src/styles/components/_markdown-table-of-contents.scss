@@ -1,0 +1,35 @@
+@use "../abstracts/variables" as vars;
+
+.markdown-toc {
+  position: sticky;
+  top: 24px;
+  padding: 24px;
+  border: 1px solid vars.$color-border;
+  border-radius: vars.$border-radius-medium;
+  background-color: vars.$color-surface;
+}
+
+.markdown-toc__title {
+  margin-bottom: 20px;
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.markdown-toc__list {
+  display: grid;
+  gap: 12px;
+  padding-left: 20px;
+  list-style: decimal;
+}
+
+.markdown-toc__link {
+  color: vars.$color-muted;
+  font-size: 14px;
+  line-height: 1.5;
+  transition: color vars.$transition-duration;
+
+  &:hover,
+  &:focus-visible {
+    color: vars.$color-accent;
+  }
+}
