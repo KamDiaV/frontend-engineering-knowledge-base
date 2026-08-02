@@ -1,0 +1,43 @@
+@use "../abstracts/variables" as vars;
+
+.search {
+  display: flex;
+  width: min(100%, 560px);
+  padding: 8px;
+  border: 1px solid vars.$color-border;
+  border-radius: vars.$border-radius-medium;
+  background-color: vars.$color-surface;
+}
+
+.search__input {
+  flex-grow: 1;
+  min-width: 0;
+  padding: 12px 16px;
+  border: none;
+  outline: none;
+  background-color: transparent;
+  color: vars.$color-text;
+
+  &::placeholder {
+    color: vars.$color-muted;
+  }
+}
+
+.search__button {
+  padding: 12px 20px;
+  border-radius: vars.$border-radius-small;
+  background-color: vars.$color-text;
+  color: vars.$color-surface;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity vars.$transition-duration;
+
+  &:hover {
+    opacity: 0.85;
+  }
+
+  &:focus-visible {
+    outline: 3px solid rgba(vars.$color-accent, 0.25);
+    outline-offset: 2px;
+  }
+}

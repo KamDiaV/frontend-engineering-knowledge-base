@@ -1,0 +1,70 @@
+@use "../abstracts/variables" as vars;
+
+.category-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 300px;
+  padding: 32px;
+  border: 1px solid vars.$color-border;
+  border-radius: vars.$border-radius-medium;
+  background-color: vars.$color-surface;
+  transition:
+    border-color vars.$transition-duration,
+    transform vars.$transition-duration,
+    box-shadow vars.$transition-duration;
+
+  &:hover {
+    border-color: rgba(vars.$color-accent, 0.4);
+    transform: translateY(-4px);
+    box-shadow: 0 16px 40px rgba(23, 26, 33, 0.08);
+  }
+}
+
+.category-card__icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 32px;
+  border-radius: 12px;
+  background-color: rgba(vars.$color-accent, 0.1);
+  color: vars.$color-accent;
+  font-weight: 700;
+}
+
+.category-card__title {
+  margin-bottom: 16px;
+  font-size: 24px;
+  line-height: 1.25;
+}
+
+.category-card__link {
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+
+  &:focus-visible {
+    outline: none;
+  }
+}
+
+.category-card:has(.category-card__link:focus-visible) {
+  outline: 3px solid rgba(vars.$color-accent, 0.25);
+  outline-offset: 3px;
+}
+
+.category-card__description {
+  margin-bottom: 28px;
+  color: vars.$color-muted;
+  line-height: 1.7;
+}
+
+.category-card__meta {
+  margin-top: auto;
+  color: vars.$color-muted;
+  font-size: 14px;
+  font-weight: 600;
+}

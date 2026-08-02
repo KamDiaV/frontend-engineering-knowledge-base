@@ -1,0 +1,58 @@
+@use "../abstracts/variables" as vars;
+
+.article-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 320px;
+  padding: 32px;
+  border-radius: vars.$border-radius-medium;
+  background-color: vars.$color-text;
+  color: vars.$color-surface;
+}
+
+.article-card__category {
+  margin-bottom: 48px;
+  color: rgba(vars.$color-surface, 0.65);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.article-card__title {
+  margin-bottom: 18px;
+  font-size: 28px;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.article-card__link {
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+
+  &:focus-visible {
+    outline: none;
+  }
+}
+
+.article-card:has(.article-card__link:focus-visible) {
+  outline: 3px solid rgba(vars.$color-accent, 0.4);
+  outline-offset: 3px;
+}
+
+.article-card__description {
+  margin-bottom: 32px;
+  color: rgba(vars.$color-surface, 0.72);
+  line-height: 1.7;
+}
+
+.article-card__meta {
+  margin-top: auto;
+  color: rgba(vars.$color-surface, 0.65);
+  font-size: 14px;
+  font-weight: 600;
+}

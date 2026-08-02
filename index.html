@@ -84,6 +84,88 @@
           </div>
         </div>
       </section>
+      <section class="knowledge-search" aria-labelledby="knowledge-search-title">
+        <div class="container">
+          <div class="knowledge-search__inner">
+            <div class="knowledge-search__content">
+              <p class="section-label">
+                Search
+              </p>
+      
+              <h2 class="knowledge-search__title" id="knowledge-search-title">
+                Find the concept you need
+              </h2>
+      
+              <p class="knowledge-search__description">
+                Search through notes, explanations and practical frontend examples.
+              </p>
+            </div>
+      
+            <form class="search" role="search">
+              <label class="visually-hidden" for="knowledge-search-input">
+                Search the knowledge base
+              </label>
+      
+              <input
+                class="search__input"
+                id="knowledge-search-input"
+                name="search"
+                type="search"
+                placeholder="Search HTML, CSS, JavaScript..."
+              >
+      
+              <button class="search__button" type="submit">
+                Search
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+      
+      <section class="categories" id="categories" aria-labelledby="categories-title">
+        <div class="container">
+          <div class="section-heading">
+            <div>
+              <p class="section-label">
+                Topics
+              </p>
+      
+              <h2 class="section-heading__title" id="categories-title">
+                Explore by category
+              </h2>
+            </div>
+      
+            <p class="section-heading__description">
+              Build your knowledge step by step, from web fundamentals to frontend
+              architecture.
+            </p>
+          </div>
+      
+          <div class="categories__grid" data-categories-list></div>
+        </div>
+      </section>
+      
+      <section class="articles" id="articles" aria-labelledby="articles-title">
+        <div class="container">
+          <div class="section-heading">
+            <div>
+              <p class="section-label">
+                Recently added
+              </p>
+      
+              <h2 class="section-heading__title" id="articles-title">
+                Latest articles
+              </h2>
+            </div>
+      
+            <a class="section-heading__link" href="#">
+              View all articles
+            </a>
+          </div>
+      
+          <div class="articles__grid" data-articles-list></div>
+        </div>
+      </section>
     </main>
 
     <script type="module" src="/src/main.js"></script>

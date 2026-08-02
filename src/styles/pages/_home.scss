@@ -47,3 +47,53 @@
     color: vars.$color-accent;
   }
 }
+
+.knowledge-search {
+  padding: 72px 0;
+  background-color: vars.$color-surface;
+}
+
+.knowledge-search__inner {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 64px;
+}
+
+.knowledge-search__content {
+  max-width: 480px;
+}
+
+.knowledge-search__title {
+  margin-bottom: 16px;
+  font-size: 36px;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+}
+
+.knowledge-search__description {
+  color: vars.$color-muted;
+  font-size: 18px;
+  line-height: 1.7;
+}
+
+.categories {
+  padding: 120px 0;
+}
+
+.categories__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.articles {
+  padding: 120px 0;
+  background-color: vars.$color-surface;
+}
+
+.articles__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
