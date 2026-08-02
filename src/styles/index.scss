@@ -4,3 +4,9 @@
 @use "./base/fonts";
 @use "./base/reset";
 @use "./base/global";
+
+@use "./components/button";
+
+@use "./layout/header";
+
+@use "./pages/home";

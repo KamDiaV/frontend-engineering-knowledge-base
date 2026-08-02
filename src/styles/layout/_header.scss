@@ -1,0 +1,44 @@
+@use "../abstracts/variables" as vars;
+
+.header {
+  border-bottom: 1px solid vars.$color-border;
+  background-color: rgba(vars.$color-surface, 0.9);
+}
+
+.header__inner {
+  display: flex;
+  align-items: center;
+  min-height: 72px;
+}
+
+.header__logo {
+  margin-right: auto;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.header__nav {
+  margin-right: 40px;
+}
+
+.header__list {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.header__link {
+  color: vars.$color-muted;
+  font-weight: 500;
+  transition: color vars.$transition-duration;
+
+  &:hover,
+  &:focus-visible {
+    color: vars.$color-text;
+  }
+
+  &--active {
+    color: vars.$color-text;
+  }
+}

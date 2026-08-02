@@ -13,7 +13,78 @@
   </head>
 
   <body>
-    <div id="app"></div>
+    <header class="header">
+      <div class="container">
+        <div class="header__inner">
+          <a class="header__logo" href="/" aria-label="Frontend Knowledge Base home">
+            Frontend KB
+          </a>
+
+          <nav class="header__nav" aria-label="Main navigation">
+            <ul class="header__list">
+              <li class="header__item">
+                <a class="header__link header__link--active" href="/">
+                  Home
+                </a>
+              </li>
+
+              <li class="header__item">
+                <a class="header__link" href="#categories">
+                  Categories
+                </a>
+              </li>
+
+              <li class="header__item">
+                <a class="header__link" href="#articles">
+                  Articles
+                </a>
+              </li>
+
+              <li class="header__item">
+                <a class="header__link" href="#about">
+                  About
+                </a>
+              </li>
+            </ul>
+          </nav>
+
+          <a class="button button--small" href="#articles">
+            Explore
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="container">
+          <div class="hero__inner">
+            <p class="hero__eyebrow">
+              Frontend Engineering
+            </p>
+
+            <h1 class="hero__title">
+              Learn frontend development through structured knowledge
+            </h1>
+
+            <p class="hero__description">
+              A growing collection of notes, concepts, examples and best
+              practices for modern frontend engineering.
+            </p>
+
+            <div class="hero__actions">
+              <a class="button" href="#categories">
+                Explore topics
+              </a>
+
+              <a class="hero__secondary-link" href="#articles">
+                View latest articles
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
 
     <script type="module" src="/src/main.js"></script>
   </body>
