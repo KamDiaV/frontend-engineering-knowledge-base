@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom";
+
 import { useLanguage } from "../../context/LanguageContext.jsx";
 
 function CategoryCard({
@@ -18,9 +20,12 @@ function CategoryCard({
       </div>
 
       <h3 className="category-card__title">
-        <a className="category-card__link" href="#">
+        <Link
+          className="category-card__link"
+          to={`/articles?category=${encodeURIComponent(title.en)}`}
+        >
           {localizedTitle}
-        </a>
+        </Link>
       </h3>
 
       <p className="category-card__description">

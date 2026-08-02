@@ -1,4 +1,5 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 
 import ArticleCard from "../../components/ArticleCard/ArticleCard.jsx";
 import Search from "../../components/Search/Search.jsx";
@@ -8,11 +9,19 @@ import { articlesByLanguage } from "../../data/articles.js";
 
 function ArticlesPage() {
   const { language, t } = useLanguage();
-
-  const [searchQuery, setSearchQuery] = useState("");
-  const [activeCategory, setActiveCategory] = useState("all");
+  const [searchParams, setSearchParams] = useSearchParams();
 
   const articles = articlesByLanguage[language];
+
+  const categoryFromUrl = searchParams.get("category") || "all";
+
+  const [searchQuery, setSearchQuery] = useState("");
+  const [activeCategory, setActiveCategory] =
+    useState(categoryFromUrl);
+
+  useEffect(() => {
+    setActiveCategory(categoryFromUrl);
+  }, [categoryFromUrl]);
 
   const categories = useMemo(() => {
     return [
@@ -55,6 +64,19 @@ function ArticlesPage() {
     language,
     searchQuery,
   ]);
+
+  const handleCategoryChange = (category) => {
+    setActiveCategory(category);
+
+    if (category === "all") {
+      setSearchParams({});
+      return;
+    }
+
+    setSearchParams({
+      category,
+    });
+  };
 
   return (
     <section
@@ -104,7 +126,9 @@ function ArticlesPage() {
                 type="button"
                 key={category}
                 aria-pressed={isActive}
-                onClick={() => setActiveCategory(category)}
+                onClick={() =>
+                  handleCategoryChange(category)
+                }
               >
                 {category === "all"
                   ? t.articlesPage.allCategories
