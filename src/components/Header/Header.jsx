@@ -1,4 +1,5 @@
 import Button from "../Button/Button.jsx";
+import LanguageSwitcher from "../LanguageSwitcher/LanguageSwitcher.jsx";
 
 function Header() {
   return (
@@ -43,7 +44,7 @@ function Header() {
               </li>
             </ul>
           </nav>
-
+          <LanguageSwitcher />
           <Button href="#articles" variant="small">
             Explore
           </Button>

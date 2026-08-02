@@ -1,0 +1,26 @@
+@use "../abstracts/variables" as vars;
+
+.language-switcher {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-right: 20px;
+  color: vars.$color-muted;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.language-switcher__button {
+  color: inherit;
+  cursor: pointer;
+  transition: color vars.$transition-duration;
+
+  &:hover,
+  &:focus-visible {
+    color: vars.$color-text;
+  }
+
+  &--active {
+    color: vars.$color-accent;
+  }
+}
