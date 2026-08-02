@@ -1,5 +1,6 @@
 export const articles = [
   {
+    slug: "semantic-html",
     category: "HTML",
     title: "What is semantic HTML?",
     description:
@@ -7,6 +8,7 @@ export const articles = [
     readingTime: "6 min read",
   },
   {
+    slug: "flexbox-vs-grid",
     category: "CSS",
     title: "Flexbox vs CSS Grid",
     description:
@@ -14,6 +16,7 @@ export const articles = [
     readingTime: "8 min read",
   },
   {
+    slug: "event-loop",
     category: "JavaScript",
     title: "How the event loop works",
     description:

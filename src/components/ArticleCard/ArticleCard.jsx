@@ -1,4 +1,7 @@
+import { Link } from "react-router-dom";
+
 function ArticleCard({
+  slug,
   category,
   title,
   description,
@@ -11,9 +14,12 @@ function ArticleCard({
       </p>
 
       <h3 className="article-card__title">
-        <a className="article-card__link" href="#">
+        <Link
+          className="article-card__link"
+          to={`/articles/${slug}`}
+        >
           {title}
-        </a>
+        </Link>
       </h3>
 
       <p className="article-card__description">
