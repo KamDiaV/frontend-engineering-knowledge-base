@@ -4,6 +4,7 @@ import rehypeSlug from "rehype-slug";
 import remarkGfm from "remark-gfm";
 
 import MarkdownTableOfContents from "../../components/MarkdownTableOfContents/MarkdownTableOfContents.jsx";
+import MarkdownCodeBlock from "../../components/MarkdownCodeBlock/MarkdownCodeBlock.jsx";
 
 import { useLanguage } from "../../context/LanguageContext.jsx";
 import { articlesByLanguage } from "../../data/articles.js";
@@ -54,9 +55,12 @@ function ArticlePage() {
             />
 
             <div className="article-content">
-              <ReactMarkdown
+            <ReactMarkdown
                 remarkPlugins={[remarkGfm]}
                 rehypePlugins={[rehypeSlug]}
+                components={{
+                  code: MarkdownCodeBlock,
+                }}
               >
                 {article.content}
               </ReactMarkdown>
