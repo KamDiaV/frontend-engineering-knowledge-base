@@ -25,6 +25,7 @@ export const ru = {
     inputLabel: "Поиск по базе знаний",
     placeholder: "Поиск по HTML, CSS, JavaScript...",
     button: "Найти",
+    resultsFound: "Найдено статей",
   },
 
   categories: {
@@ -39,6 +40,7 @@ export const ru = {
     title: "Последние статьи",
     viewAll: "Все статьи",
     topics: "тем",
+    empty: "По вашему запросу статьи не найдены.",
   },
 
   about: {

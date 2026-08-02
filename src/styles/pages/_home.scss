@@ -97,3 +97,13 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 24px;
 }
+
+.articles__empty {
+  padding: 48px;
+  border: 1px solid vars.$color-border;
+  border-radius: vars.$border-radius-medium;
+  background-color: vars.$color-background;
+  color: vars.$color-muted;
+  font-size: 18px;
+  text-align: center;
+}

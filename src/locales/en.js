@@ -25,6 +25,7 @@ export const en = {
     inputLabel: "Search the knowledge base",
     placeholder: "Search HTML, CSS, JavaScript...",
     button: "Search",
+    resultsFound: "Articles found",
   },
 
   categories: {
@@ -39,6 +40,7 @@ export const en = {
     title: "Latest articles",
     viewAll: "View all articles",
     topics: "topics",
+    empty: "No articles were found for your search.",
   },
 
   about: {
