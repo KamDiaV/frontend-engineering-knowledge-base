@@ -1,24 +1,35 @@
-import { useParams } from "react-router-dom";
+import { Navigate, useParams } from "react-router-dom";
+
+import { articles } from "../../data/articles.js";
 
 function ArticlePage() {
   const { slug } = useParams();
 
+  const article = articles.find(
+    (currentArticle) => currentArticle.slug === slug,
+  );
+
+  if (!article) {
+    return <Navigate to="/" replace />;
+  }
+
   return (
     <article className="article-page">
       <div className="container">
-        <p className="section-label">HTML</p>
+        <p className="section-label">
+          {article.category}
+        </p>
 
         <h1 className="article-page__title">
-          Semantic HTML
+          {article.title}
         </h1>
 
         <p className="article-page__description">
-          Learn what semantic HTML is, why it matters and how to use semantic
-          elements correctly.
+          {article.description}
         </p>
 
-        <p className="article-page__slug">
-          Current slug: {slug}
+        <p className="article-page__meta">
+          {article.readingTime}
         </p>
       </div>
     </article>

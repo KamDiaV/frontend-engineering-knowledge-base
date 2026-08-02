@@ -131,7 +131,7 @@ function HomePage() {
           <div className="articles__grid">
             {articles.map((article) => (
               <ArticleCard
-                key={article.title}
+                key={article.slug}
                 {...article}
               />
             ))}
