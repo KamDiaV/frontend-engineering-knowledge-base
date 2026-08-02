@@ -1,8 +1,11 @@
+import MainLayout from "./layouts/MainLayout.jsx";
+import HomePage from "./pages/Home/HomePage.jsx";
+
 function App() {
   return (
-    <main>
-      <h1>Frontend Engineering Knowledge Base</h1>
-    </main>
+    <MainLayout>
+      <HomePage />
+    </MainLayout>
   );
 }
 
