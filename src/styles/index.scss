@@ -9,9 +9,14 @@
 @use "./components/search";
 @use "./components/category-card";
 @use "./components/article-card";
+@use "./components/table-of-contents";
+@use "./components/code-block";
+@use "./components/callout";
+@use "./components/interview-question";
 
 @use "./layout/header";
 @use "./layout/footer";
 
 @use "./pages/home";
 @use "./pages/about";
+@use "./pages/article";

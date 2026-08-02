@@ -1,0 +1,19 @@
+@use "../abstracts/variables" as vars;
+
+.callout {
+  margin-top: 28px;
+  padding: 24px;
+  border-left: 4px solid vars.$color-accent;
+  border-radius: vars.$border-radius-small;
+  background-color: rgba(vars.$color-accent, 0.08);
+}
+
+.callout__title {
+  margin-bottom: 8px;
+  font-size: 18px;
+}
+
+.callout__text {
+  color: vars.$color-muted;
+  line-height: 1.7;
+}

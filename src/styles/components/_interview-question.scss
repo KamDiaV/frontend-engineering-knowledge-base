@@ -1,0 +1,32 @@
+@use "../abstracts/variables" as vars;
+
+.interview-question {
+  padding: 32px;
+  border-radius: vars.$border-radius-medium;
+  background-color: vars.$color-surface;
+  box-shadow: 0 16px 40px rgba(23, 26, 33, 0.08);
+}
+
+.interview-question__label {
+  margin-bottom: 10px;
+  color: vars.$color-accent;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+
+  &:not(:first-child) {
+    margin-top: 28px;
+  }
+}
+
+.interview-question__title {
+  font-size: 24px;
+  line-height: 1.4;
+}
+
+.interview-question__answer {
+  color: vars.$color-muted;
+  font-size: 17px;
+  line-height: 1.8;
+}
