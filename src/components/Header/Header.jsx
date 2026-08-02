@@ -1,3 +1,5 @@
+import Button from "../Button/Button.jsx";
+
 function Header() {
   return (
     <header className="header">
@@ -42,9 +44,9 @@ function Header() {
             </ul>
           </nav>
 
-          <a className="button button--small" href="#articles">
+          <Button href="#articles" variant="small">
             Explore
-          </a>
+          </Button>
         </div>
       </div>
     </header>
