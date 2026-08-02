@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
 
 import { useLanguage } from "../../context/LanguageContext.jsx";
 
@@ -7,6 +7,15 @@ import LanguageSwitcher from "../LanguageSwitcher/LanguageSwitcher.jsx";
 
 function Header() {
   const { t } = useLanguage();
+
+  const getNavLinkClassName = ({ isActive }) => {
+    return [
+      "header__link",
+      isActive && "header__link--active",
+    ]
+      .filter(Boolean)
+      .join(" ");
+  };
 
   return (
     <header className="header">
@@ -26,12 +35,13 @@ function Header() {
           >
             <ul className="header__list">
               <li className="header__item">
-                <Link
-                  className="header__link"
+                <NavLink
+                  className={getNavLinkClassName}
                   to="/"
+                  end
                 >
                   {t.header.home}
-                </Link>
+                </NavLink>
               </li>
 
               <li className="header__item">
@@ -44,12 +54,12 @@ function Header() {
               </li>
 
               <li className="header__item">
-                <Link
-                  className="header__link"
+                <NavLink
+                  className={getNavLinkClassName}
                   to="/articles"
                 >
                   {t.header.articles}
-                </Link>
+                </NavLink>
               </li>
 
               <li className="header__item">
