@@ -1,0 +1,78 @@
+@use "../abstracts/variables" as vars;
+
+.footer {
+  padding: 80px 0 32px;
+  background-color: vars.$color-text;
+  color: vars.$color-surface;
+}
+
+.footer__top {
+  display: flex;
+  justify-content: space-between;
+  gap: 80px;
+  padding-bottom: 72px;
+}
+
+.footer__brand {
+  max-width: 360px;
+}
+
+.footer__logo {
+  display: inline-block;
+  margin-bottom: 20px;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.footer__description {
+  color: rgba(vars.$color-surface, 0.65);
+  line-height: 1.7;
+}
+
+.footer__nav {
+  display: flex;
+  gap: 96px;
+}
+
+.footer__heading {
+  margin-bottom: 20px;
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.footer__list {
+  display: grid;
+  gap: 14px;
+}
+
+.footer__link {
+  color: rgba(vars.$color-surface, 0.65);
+  transition: color vars.$transition-duration;
+
+  &:hover,
+  &:focus-visible {
+    color: vars.$color-surface;
+  }
+}
+
+.footer__bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  padding-top: 32px;
+  border-top: 1px solid rgba(vars.$color-surface, 0.15);
+  color: rgba(vars.$color-surface, 0.55);
+  font-size: 14px;
+}
+
+.footer__github-link {
+  transition: color vars.$transition-duration;
+
+  &:hover,
+  &:focus-visible {
+    color: vars.$color-surface;
+  }
+}
