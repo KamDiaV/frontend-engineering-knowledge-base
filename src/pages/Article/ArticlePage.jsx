@@ -1,12 +1,8 @@
 import { Navigate, useParams } from "react-router-dom";
-
-import Callout from "../../components/Callout/Callout.jsx";
-import CodeBlock from "../../components/CodeBlock/CodeBlock.jsx";
-import InterviewQuestion from "../../components/InterviewQuestion/InterviewQuestion.jsx";
-import TableOfContents from "../../components/TableOfContents/TableOfContents.jsx";
+import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
 
 import { useLanguage } from "../../context/LanguageContext.jsx";
-
 import { articlesByLanguage } from "../../data/articles.js";
 
 function ArticlePage() {
@@ -44,63 +40,22 @@ function ArticlePage() {
           </p>
         </header>
 
-        {article.sections?.length ? (
+        {article.content ? (
           <div className="article-page__layout">
-            <TableOfContents sections={article.sections} />
+            <aside className="article-page__sidebar">
+              <p className="article-page__sidebar-title">
+                {t.article.contents}
+              </p>
 
-            <div className="article-page__content">
-              {article.sections.map((section) => (
-                <section
-                  className="article-section"
-                  id={section.id}
-                  key={section.id}
-                >
-                  <h2 className="article-section__title">
-                    {section.title}
-                  </h2>
+              <p className="article-page__sidebar-text">
+                {article.title}
+              </p>
+            </aside>
 
-                  {section.paragraphs?.map((paragraph, index) => (
-                    <p
-                      className="article-section__paragraph"
-                      key={`${section.id}-paragraph-${index}`}
-                    >
-                      {paragraph}
-                    </p>
-                  ))}
-
-                  {section.list?.length > 0 && (
-                    <ul className="article-section__list">
-                      {section.list.map((item, index) => (
-                        <li
-                          className="article-section__list-item"
-                          key={`${section.id}-list-item-${index}`}
-                        >
-                          {item}
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-
-                  {section.code && (
-                    <CodeBlock>
-                      {section.code}
-                    </CodeBlock>
-                  )}
-
-                  {section.note && (
-                    <Callout title={section.note.title}>
-                      {section.note.text}
-                    </Callout>
-                  )}
-
-                  {section.interview && (
-                    <InterviewQuestion
-                      question={section.interview.question}
-                      answer={section.interview.answer}
-                    />
-                  )}
-                </section>
-              ))}
+            <div className="article-content">
+              <ReactMarkdown remarkPlugins={[remarkGfm]}>
+                {article.content}
+              </ReactMarkdown>
             </div>
           </div>
         ) : (
