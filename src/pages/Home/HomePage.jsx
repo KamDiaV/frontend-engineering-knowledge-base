@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { useMemo, useState } from "react";
 
 import ArticleCard from "../../components/ArticleCard/ArticleCard.jsx";
@@ -190,9 +191,12 @@ function HomePage() {
               </h2>
             </div>
 
-            <a className="section-heading__link" href="#">
+            <Link
+              className="section-heading__link"
+              to="/articles"
+            >
               {t.articles.viewAll}
-            </a>
+            </Link>
           </div>
 
           <div className="articles__grid">

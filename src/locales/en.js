@@ -44,6 +44,15 @@ export const en = {
     empty: "No articles were found for your search.",
   },
 
+  articlesPage: {
+    label: "Knowledge base",
+    title: "All articles",
+    description:
+      "Explore articles about HTML, CSS, JavaScript, React and other areas of frontend engineering.",
+    filtersLabel: "Filter articles by category",
+    allCategories: "All",
+  },
+
   about: {
     label: "About the project",
     title: "A practical knowledge base for frontend engineers",

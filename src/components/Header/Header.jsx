@@ -27,7 +27,7 @@ function Header() {
             <ul className="header__list">
               <li className="header__item">
                 <Link
-                  className="header__link header__link--active"
+                  className="header__link"
                   to="/"
                 >
                   {t.header.home}
@@ -35,19 +35,28 @@ function Header() {
               </li>
 
               <li className="header__item">
-                <a className="header__link" href="/#categories">
+                <a
+                  className="header__link"
+                  href="/#categories"
+                >
                   {t.header.categories}
                 </a>
               </li>
 
               <li className="header__item">
-                <a className="header__link" href="/#articles">
+                <Link
+                  className="header__link"
+                  to="/articles"
+                >
                   {t.header.articles}
-                </a>
+                </Link>
               </li>
 
               <li className="header__item">
-                <a className="header__link" href="/#about">
+                <a
+                  className="header__link"
+                  href="/#about"
+                >
                   {t.header.about}
                 </a>
               </li>
@@ -56,7 +65,7 @@ function Header() {
 
           <LanguageSwitcher />
 
-          <Button href="/#articles" variant="small">
+          <Button href="/articles" variant="small">
             {t.header.explore}
           </Button>
         </div>

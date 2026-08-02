@@ -44,6 +44,15 @@ export const ru = {
     empty: "По вашему запросу статьи не найдены.",
   },
 
+  articlesPage: {
+    label: "База знаний",
+    title: "Все статьи",
+    description:
+      "Изучайте материалы по HTML, CSS, JavaScript, React и другим направлениям frontend-разработки.",
+    filtersLabel: "Фильтр статей по категориям",
+    allCategories: "Все",
+  },
+
   about: {
     label: "О проекте",
     title: "Практическая база знаний для frontend-разработчиков",

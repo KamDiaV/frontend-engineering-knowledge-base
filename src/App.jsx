@@ -1,7 +1,9 @@
 import { Route, Routes } from "react-router-dom";
 
 import MainLayout from "./layouts/MainLayout.jsx";
+
 import ArticlePage from "./pages/Article/ArticlePage.jsx";
+import ArticlesPage from "./pages/Articles/ArticlesPage.jsx";
 import HomePage from "./pages/Home/HomePage.jsx";
 
 function App() {
@@ -9,7 +11,16 @@ function App() {
     <Routes>
       <Route element={<MainLayout />}>
         <Route path="/" element={<HomePage />} />
-        <Route path="/articles/:slug" element={<ArticlePage />} />
+
+        <Route
+          path="/articles"
+          element={<ArticlesPage />}
+        />
+
+        <Route
+          path="/articles/:slug"
+          element={<ArticlePage />}
+        />
       </Route>
     </Routes>
   );

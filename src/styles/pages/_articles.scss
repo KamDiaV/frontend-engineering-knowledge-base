@@ -1,0 +1,98 @@
+@use "../abstracts/variables" as vars;
+
+.articles-page {
+  padding: 88px 0 120px;
+}
+
+.articles-page__header {
+  max-width: 760px;
+  margin-bottom: 48px;
+}
+
+.articles-page__title {
+  margin-bottom: 24px;
+  font-size: clamp(48px, 6vw, 72px);
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+}
+
+.articles-page__description {
+  color: vars.$color-muted;
+  font-size: 20px;
+  line-height: 1.7;
+}
+
+.articles-page__search {
+  max-width: 720px;
+  margin-bottom: 32px;
+
+  .search {
+    width: 100%;
+  }
+}
+
+.articles-page__filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.articles-page__filter {
+  min-height: 42px;
+  padding: 9px 18px;
+  border: 1px solid vars.$color-border;
+  border-radius: 999px;
+  background-color: vars.$color-surface;
+  color: vars.$color-muted;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    border-color vars.$transition-duration,
+    background-color vars.$transition-duration,
+    color vars.$transition-duration;
+
+  &:hover,
+  &:focus-visible {
+    border-color: vars.$color-accent;
+    color: vars.$color-accent;
+  }
+
+  &:focus-visible {
+    outline: 3px solid rgba(vars.$color-accent, 0.2);
+    outline-offset: 2px;
+  }
+
+  &--active {
+    border-color: vars.$color-accent;
+    background-color: vars.$color-accent;
+    color: vars.$color-surface;
+
+    &:hover,
+    &:focus-visible {
+      color: vars.$color-surface;
+    }
+  }
+}
+
+.articles-page__summary {
+  margin-bottom: 32px;
+  color: vars.$color-muted;
+  font-size: 15px;
+}
+
+.articles-page__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.articles-page__empty {
+  padding: 56px 32px;
+  border: 1px solid vars.$color-border;
+  border-radius: vars.$border-radius-medium;
+  background-color: vars.$color-surface;
+  color: vars.$color-muted;
+  font-size: 18px;
+  text-align: center;
+}
