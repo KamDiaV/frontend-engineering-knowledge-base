@@ -13,7 +13,7 @@ export const en = {
     title: "Learn frontend development through structured knowledge",
     description:
       "A growing collection of notes, concepts, examples and best practices for modern frontend engineering.",
-    primaryAction: "Explore topics",
+    primaryAction: "Open knowledge base",
     secondaryAction: "View latest articles",
   },
 
@@ -58,7 +58,7 @@ export const en = {
     title: "A practical knowledge base for frontend engineers",
     description:
       "This project collects frontend concepts, explanations and examples in one structured place. It is designed for learning, revision and interview preparation.",
-    action: "Start exploring",
+    action: "Browse articles",
     categoriesCount: "Frontend categories",
     articlesCount: "Planned articles",
     knowledgeBaseCount: "Structured knowledge base",

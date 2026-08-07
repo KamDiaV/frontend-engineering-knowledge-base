@@ -1,10 +1,8 @@
 import { Link } from "react-router-dom";
-import { useMemo, useState } from "react";
 
 import ArticleCard from "../../components/ArticleCard/ArticleCard.jsx";
 import Button from "../../components/Button/Button.jsx";
 import CategoryCard from "../../components/CategoryCard/CategoryCard.jsx";
-import Search from "../../components/Search/Search.jsx";
 
 import { useLanguage } from "../../context/LanguageContext.jsx";
 
@@ -13,32 +11,8 @@ import { categories } from "../../data/categories.js";
 
 function HomePage() {
   const { language, t } = useLanguage();
-  const [searchQuery, setSearchQuery] = useState("");
 
   const articles = articlesByLanguage[language];
-  const normalizedQuery = searchQuery
-    .trim()
-    .toLocaleLowerCase(language);
-
-  const filteredArticles = useMemo(() => {
-    if (!normalizedQuery) {
-      return [];
-    }
-
-    return articles.filter((article) => {
-      const searchableContent = [
-        article.title,
-        article.description,
-        article.category,
-        article.content,
-      ]
-        .filter(Boolean)
-        .join(" ")
-        .toLocaleLowerCase(language);
-
-      return searchableContent.includes(normalizedQuery);
-    });
-  }, [articles, language, normalizedQuery]);
 
   return (
     <>
@@ -58,7 +32,7 @@ function HomePage() {
             </p>
 
             <div className="hero__actions">
-              <Button href="#categories">
+              <Button href="/articles">
                 {t.hero.primaryAction}
               </Button>
 
@@ -70,67 +44,6 @@ function HomePage() {
               </a>
             </div>
           </div>
-        </div>
-      </section>
-
-      <section
-        className="knowledge-search"
-        aria-labelledby="knowledge-search-title"
-      >
-        <div className="container">
-          <div className="knowledge-search__inner">
-            <div className="knowledge-search__content">
-              <p className="section-label">
-                {t.search.label}
-              </p>
-
-              <h2
-                className="knowledge-search__title"
-                id="knowledge-search-title"
-              >
-                {t.search.title}
-              </h2>
-
-              <p className="knowledge-search__description">
-                {t.search.description}
-              </p>
-            </div>
-
-            <Search
-              value={searchQuery}
-              onChange={setSearchQuery}
-              resultsCount={filteredArticles.length}
-            />
-          </div>
-
-          {normalizedQuery && (
-            <div className="search-results">
-              <div className="search-results__heading">
-                <h3 className="search-results__title">
-                  {t.search.resultsTitle}
-                </h3>
-
-                <p className="search-results__count">
-                  {t.search.resultsFound}: {filteredArticles.length}
-                </p>
-              </div>
-
-              {filteredArticles.length > 0 ? (
-                <div className="search-results__grid">
-                  {filteredArticles.map((article) => (
-                    <ArticleCard
-                      key={article.slug}
-                      {...article}
-                    />
-                  ))}
-                </div>
-              ) : (
-                <p className="search-results__empty">
-                  {t.articles.empty}
-                </p>
-              )}
-            </div>
-          )}
         </div>
       </section>
 
@@ -233,7 +146,7 @@ function HomePage() {
                 {t.about.description}
               </p>
 
-              <Button href="#categories">
+              <Button href="/articles">
                 {t.about.action}
               </Button>
             </div>
