@@ -45,50 +45,9 @@ function Footer() {
                 <li>
                   <a
                     className="footer__link"
-                    href="/#articles"
-                  >
-                    {t.footer.articles}
-                  </a>
-                </li>
-
-                <li>
-                  <a
-                    className="footer__link"
                     href="/#about"
                   >
                     {t.footer.about}
-                  </a>
-                </li>
-              </ul>
-            </div>
-
-            <div className="footer__column">
-              <h2 className="footer__heading">
-                {t.footer.topicsHeading}
-              </h2>
-
-              <ul className="footer__list">
-                <li>
-                  <a className="footer__link" href="#">
-                    HTML
-                  </a>
-                </li>
-
-                <li>
-                  <a className="footer__link" href="#">
-                    CSS
-                  </a>
-                </li>
-
-                <li>
-                  <a className="footer__link" href="#">
-                    JavaScript
-                  </a>
-                </li>
-
-                <li>
-                  <a className="footer__link" href="#">
-                    React
                   </a>
                 </li>
               </ul>
@@ -103,7 +62,9 @@ function Footer() {
 
           <a
             className="footer__github-link"
-            href="#"
+            href="https://github.com/KamDiaV/frontend-engineering-knowledge-base"
+            target="_blank"
+            rel="noreferrer"
             aria-label={t.footer.githubLabel}
           >
             GitHub

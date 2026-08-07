@@ -1,55 +1,7 @@
 @use "../abstracts/variables" as vars;
 
-.hero {
-  padding: 120px 0;
-}
-
-.hero__inner {
-  max-width: 820px;
-}
-
-.hero__eyebrow {
-  margin-bottom: 20px;
-  color: vars.$color-accent;
-  font-size: 14px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.hero__title {
-  margin-bottom: 24px;
-  font-size: clamp(48px, 6vw, 76px);
-  line-height: 1.05;
-  letter-spacing: -0.04em;
-}
-
-.hero__description {
-  max-width: 680px;
-  margin-bottom: 36px;
-  color: vars.$color-muted;
-  font-size: 20px;
-  line-height: 1.6;
-}
-
-.hero__actions {
-  display: flex;
-  align-items: center;
-  gap: 28px;
-}
-
-.hero__secondary-link {
-  font-weight: 600;
-  transition: color vars.$transition-duration;
-
-  &:hover,
-  &:focus-visible {
-    color: vars.$color-accent;
-  }
-}
-
 .categories {
-  padding: 120px 0;
+  padding: 80px 0 120px;
 }
 
 .categories__grid {
